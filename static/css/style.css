@@ -1,0 +1,123 @@
+/* ===== GLOBAL ===== */
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background-color: #f8f9fa;
+}
+
+/* ===== HERO BANNER ===== */
+.hero-banner {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  min-height: 360px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.2);
+}
+
+/* ===== PRODUCT CARDS ===== */
+.product-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  border-radius: 12px !important;
+  overflow: hidden;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.12) !important;
+}
+
+.product-img-wrapper {
+  position: relative;
+  overflow: hidden;
+  height: 220px;
+  background: #f1f1f1;
+}
+
+.product-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.product-card:hover .product-img {
+  transform: scale(1.06);
+}
+
+.out-of-stock-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===== CATEGORY CARDS ===== */
+.category-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border-radius: 12px !important;
+  cursor: pointer;
+}
+
+.category-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1) !important;
+}
+
+/* ===== PRODUCT DETAIL ===== */
+.product-detail-img-wrapper {
+  max-height: 480px;
+  overflow: hidden;
+  background: #f1f1f1;
+}
+
+.product-detail-img-wrapper img {
+  object-fit: cover;
+  width: 100%;
+  height: 480px;
+}
+
+/* ===== PROMO BANNER ===== */
+.promo-banner {
+  background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+  border: 2px dashed #dee2e6;
+}
+
+/* ===== NAVBAR ===== */
+.navbar .btn-warning {
+  border-radius: 20px;
+  padding: 6px 14px;
+}
+
+/* ===== ALERTS — map Django message tags ===== */
+.alert-error { /* Django uses 'error' not 'danger' */
+  background-color: #f8d7da;
+  border-color: #f5c2c7;
+  color: #842029;
+}
+
+/* ===== UTILITIES ===== */
+.card {
+  border-radius: 12px !important;
+}
+
+.badge {
+  font-weight: 500;
+}
+
+/* ===== RESPONSIVE TWEAKS ===== */
+@media (max-width: 576px) {
+  .hero-banner {
+    min-height: 240px;
+    padding: 2rem 1rem !important;
+  }
+  .product-img-wrapper {
+    height: 160px;
+  }
+}

@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% block title %}Products — ShopZone{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+  <!-- Sidebar Filters -->
+  <div class="col-lg-3">
+    <div class="card border-0 shadow-sm mb-4">
+      <div class="card-body">
+        <h5 class="fw-bold mb-3"><i class="fas fa-filter me-2"></i>Filters</h5>
+        <h6 class="text-muted mb-2">Categories</h6>
+        <ul class="list-unstyled">
+          <li>
+            <a href="{% url 'product_list' %}{% if query %}?q={{ query }}{% endif %}"
+               class="text-decoration-none {% if not selected_category %}fw-bold text-dark{% else %}text-muted{% endif %}">
+              All Products
+            </a>
+          </li>
+          {% for cat in categories %}
+          <li class="mt-1">
+            <a href="{% url 'product_list' %}?category={{ cat.slug }}{% if query %}&q={{ query }}{% endif %}"
+               class="text-decoration-none {% if selected_category.slug == cat.slug %}fw-bold text-dark{% else %}text-muted{% endif %}">
+              {{ cat.name }}
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <h6 class="fw-bold mb-2">Sort By</h6>
+        <div class="d-grid gap-2">
+          <a href="?{% if selected_category %}category={{ selected_category.slug }}&{% endif %}{% if query %}q={{ query }}&{% endif %}sort=newest"
+             class="btn btn-sm {% if sort == 'newest' %}btn-dark{% else %}btn-outline-secondary{% endif %}">Newest</a>
+          <a href="?{% if selected_category %}category={{ selected_category.slug }}&{% endif %}{% if query %}q={{ query }}&{% endif %}sort=price_asc"
+             class="btn btn-sm {% if sort == 'price_asc' %}btn-dark{% else %}btn-outline-secondary{% endif %}">Price: Low to High</a>
+          <a href="?{% if selected_category %}category={{ selected_category.slug }}&{% endif %}{% if query %}q={{ query }}&{% endif %}sort=price_desc"
+             class="btn btn-sm {% if sort == 'price_desc' %}btn-dark{% else %}btn-outline-secondary{% endif %}">Price: High to Low</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Products Grid -->
+  <div class="col-lg-9">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h4 class="fw-bold mb-0">
+        {% if selected_category %}{{ selected_category.name }}
+        {% elif query %}Search: "{{ query }}"
+        {% else %}All Products{% endif %}
+        <small class="text-muted fs-6">({{ products|length }} items)</small>
+      </h4>
+    </div>
+
+    {% if products %}
+    <div class="row g-4">
+      {% for product in products %}
+      <div class="col-sm-6 col-lg-4">
+        {% include 'products/_product_card.html' %}
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="text-center py-5">
+      <i class="fas fa-search fa-3x text-muted mb-3"></i>
+      <h5 class="text-muted">No products found</h5>
+      <p class="text-muted">Try adjusting your search or filter criteria.</p>
+      <a href="{% url 'product_list' %}" class="btn btn-dark">Clear Filters</a>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

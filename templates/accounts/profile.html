@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+{% block title %}My Profile — ShopZone{% endblock %}
+
+{% block content %}
+<h2 class="fw-bold mb-4"><i class="fas fa-user me-2"></i>My Profile</h2>
+
+<div class="row g-4">
+  <!-- Profile Form -->
+  <div class="col-lg-6">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body p-4">
+        <h5 class="fw-bold mb-4">Account Information</h5>
+        <form method="post" enctype="multipart/form-data">
+          {% csrf_token %}
+          {{ u_form|crispy }}
+          {{ p_form|crispy }}
+          <button type="submit" class="btn btn-primary mt-3">Update Profile</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order History -->
+  <div class="col-lg-6">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body p-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h5 class="fw-bold mb-0">Order History</h5>
+          <a href="{% url 'order_list' %}" class="btn btn-outline-dark btn-sm">View All</a>
+        </div>
+        {% if orders %}
+        <div class="list-group list-group-flush">
+          {% for order in orders|slice:":5" %}
+          <a href="{% url 'order_detail' order.id %}" class="list-group-item list-group-item-action px-0">
+            <div class="d-flex justify-content-between">
+              <div>
+                <strong>Order #{{ order.id }}</strong>
+                <p class="mb-0 text-muted small">{{ order.created_at|date:"M d, Y" }} &bull; {{ order.items.count }} item(s)</p>
+              </div>
+              <div class="text-end">
+                <span class="badge bg-{% if order.status == 'delivered' %}success{% elif order.status == 'shipped' %}info{% elif order.status == 'cancelled' %}danger{% else %}warning{% endif %}">
+                  {{ order.get_status_display }}
+                </span>
+                <p class="mb-0 fw-bold">${{ order.total_amount }}</p>
+              </div>
+            </div>
+          </a>
+          {% endfor %}
+        </div>
+        {% else %}
+        <div class="text-center py-4">
+          <i class="fas fa-box-open fa-2x text-muted mb-2"></i>
+          <p class="text-muted mb-2">No orders yet.</p>
+          <a href="{% url 'product_list' %}" class="btn btn-dark btn-sm">Start Shopping</a>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

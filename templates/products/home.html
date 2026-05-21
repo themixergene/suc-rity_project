@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% block title %}ShopZone — Home{% endblock %}
+
+{% block content %}
+<!-- Hero Banner -->
+<div class="hero-banner rounded-3 mb-5 p-5 text-white text-center position-relative overflow-hidden">
+  <div class="hero-overlay"></div>
+  <div class="position-relative">
+    <h1 class="display-4 fw-bold mb-3">Welcome to ShopZone</h1>
+    <p class="lead mb-4">Discover amazing products across Electronics, Fashion, Books, Home & Sports</p>
+    <a href="{% url 'product_list' %}" class="btn btn-warning btn-lg px-5 fw-bold">
+      <i class="fas fa-shopping-bag me-2"></i>Shop Now
+    </a>
+  </div>
+</div>
+
+<!-- Categories Section -->
+{% if categories %}
+<section class="mb-5">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold">Shop by Category</h2>
+    <a href="{% url 'product_list' %}" class="btn btn-outline-dark btn-sm">View All</a>
+  </div>
+  <div class="row g-3">
+    {% for category in categories %}
+    <div class="col-6 col-md-4 col-lg-2">
+      <a href="{% url 'category_detail' category.slug %}" class="text-decoration-none">
+        <div class="card category-card text-center h-100 border-0 shadow-sm">
+          <div class="card-body py-4">
+            <div class="category-icon mb-2">
+              {% if category.name == 'Electronics' %}<i class="fas fa-laptop fa-2x text-primary"></i>
+              {% elif category.name == 'Fashion' %}<i class="fas fa-tshirt fa-2x text-danger"></i>
+              {% elif category.name == 'Books' %}<i class="fas fa-book fa-2x text-success"></i>
+              {% elif category.name == 'Home' %}<i class="fas fa-home fa-2x text-warning"></i>
+              {% elif category.name == 'Sports' %}<i class="fas fa-running fa-2x text-info"></i>
+              {% else %}<i class="fas fa-tag fa-2x text-secondary"></i>
+              {% endif %}
+            </div>
+            <p class="mb-0 fw-semibold text-dark">{{ category.name }}</p>
+          </div>
+        </div>
+      </a>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<!-- Featured Products -->
+{% if featured_products %}
+<section class="mb-5">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold">Latest Products</h2>
+    <a href="{% url 'product_list' %}" class="btn btn-outline-dark btn-sm">View All</a>
+  </div>
+  <div class="row g-4">
+    {% for product in featured_products %}
+    <div class="col-6 col-md-4 col-lg-3">
+      {% include 'products/_product_card.html' %}
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<!-- Promotional Banner -->
+<div class="promo-banner rounded-3 p-4 mb-4 text-center">
+  <h4 class="fw-bold mb-2">Free Shipping on Orders Over $50</h4>
+  <p class="mb-3 text-muted">Use code <strong>SHOPZONE</strong> at checkout</p>
+  <a href="{% url 'product_list' %}" class="btn btn-dark">Start Shopping</a>
+</div>
+{% endblock %}
